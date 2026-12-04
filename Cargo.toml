@@ -3,7 +3,7 @@ name = "xmip-core-resilience-bulkhead"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-resilience-bulkhead"
+repository = "https://github.com/xmip-io/xmip-core-resilience-bulkhead"
 description = "Bulkhead guard: a fixed number of attempts may be in flight at once, and one more is refused. A xmip-core-resilience technology."
 publish.workspace = true
 

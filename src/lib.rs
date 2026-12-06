@@ -7,11 +7,14 @@
 //! other. The guard takes a slot before an attempt and gives it back after,
 //! with an atomic count, so one bulkhead may stand in front of many callers.
 //!
-//! Order matters. The platform asks the guards in the order given and stops at
-//! the first that does not proceed, before and after alike; a slot this guard
-//! took is released only when its `after` is reached. Put the bulkhead first,
-//! and a guard behind it that waits, refuses or falls back never strands a
-//! slot.
+//! Order matters before an attempt. `resilience::execute` asks the guards
+//! in the order given until one refuses or falls back, and then asks none
+//! after the attempt that never happens; after an attempt it asks every
+//! guard, whatever the others said (`resilience::judged`). A slot this guard
+//! took is released only by its `after`, so put the bulkhead last: a guard
+//! in front of it that refuses or falls back is asked before a slot is
+//! taken, and one behind it that did so would strand the slot. A wait asked
+//! in front of it is kept with the slot held.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

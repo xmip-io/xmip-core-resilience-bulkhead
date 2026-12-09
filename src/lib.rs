@@ -75,6 +75,10 @@ impl Guard for Bulkhead {
     }
 
     fn after(&self, _: &Attempt) -> Decision {
+        #[expect(
+            clippy::let_underscore_must_use,
+            reason = "a refusal means nothing was held: zero is the floor, and nothing is owed"
+        )]
         let _ = self
             .in_flight
             .try_update(Ordering::SeqCst, Ordering::SeqCst, |current| {
